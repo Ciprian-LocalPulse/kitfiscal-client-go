@@ -1,7 +1,7 @@
 # kitfiscal — SDK Go
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Go Reference](https://pkg.go.dev/badge/github.com/Ciprian-LocalPulse/kit-fiscal-digital-romania-2026/sdks/go.svg)](https://pkg.go.dev/github.com/Ciprian-LocalPulse/kit-fiscal-digital-romania-2026/sdks/go)
+[![Go Reference](https://pkg.go.dev/badge/github.com/Ciprian-LocalPulse/kitfiscal-client-go.svg)](https://pkg.go.dev/github.com/Ciprian-LocalPulse/kitfiscal-client-go)
 
 Client Go pentru `kitfiscal API` (estimator fiscal PFA / SRL Micro / SRL
 Profit, România 2026), plus un CLI nativ compilat static
@@ -15,7 +15,7 @@ resurse mult sub un runtime interpretat (Python/PHP/Node) sau cu JVM/CLR.
 ## Instalare (pachet)
 
 ```bash
-go get github.com/Ciprian-LocalPulse/kit-fiscal-digital-romania-2026/sdks/go
+go get github.com/Ciprian-LocalPulse/kitfiscal-client-go
 ```
 
 ## Utilizare — client simplu
@@ -27,7 +27,7 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/Ciprian-LocalPulse/kit-fiscal-digital-romania-2026/sdks/go/kitfiscal"
+	"github.com/Ciprian-LocalPulse/kitfiscal-client-go/kitfiscal"
 )
 
 func main() {
@@ -106,23 +106,28 @@ Testele folosesc `httptest.Server` — pornesc un server HTTP real, local, în
 procesul de test, deci verifică efectiv formatul cererilor/răspunsurilor, nu
 doar un mock in-memory.
 
-## Publicare (versionare, nu un "push" separat)
+## Publicare (mirror public + tag, nu un "push" separat)
 
-Modulele Go **nu se publică pe un registry central** — `go get` citește
-direct din Git, prin proxy.golang.org, care le pune în cache automat la
-prima cerere. Nu e nevoie de niciun cont sau token.
+Repo-ul principal (`kit-fiscal-digital-romania-2026`) e **privat** — conține
+motorul de calcul proprietar. Acest SDK Go trebuie să fie public, deci
+codul din `sdks/go/` e oglindit automat, la fiecare tag, într-un repo public
+separat: [`kitfiscal-client-go`](https://github.com/Ciprian-LocalPulse/kitfiscal-client-go)
+(vezi `.github/workflows/mirror-go-sdk.yml`). `go get` citește din acel
+mirror, nu din repo-ul privat — modulele Go nu au un pas de "publicare"
+separat, `proxy.golang.org` le pune în cache automat la prima cerere.
 
-**Detaliu important, specific modulelor dintr-un subfolder:** pentru ca
-`go get .../sdks/go@v1.0.0` să găsească versiunea corectă, tag-ul Git
-trebuie să fie prefixat cu calea subfolderului, nu doar `go-v1.0.0`:
+Pentru a publica o versiune nouă, din repo-ul principal (privat):
 
 ```bash
 git tag sdks/go/v1.0.0
 git push origin sdks/go/v1.0.0
 ```
 
-După asta, oricine poate instala explicit acea versiune:
+Workflow-ul oglindește conținutul lui `sdks/go/` în repo-ul public, la
+rădăcină, și etichetează mirror-ul cu `v1.0.0` (fără prefixul `sdks/go/`,
+pentru că acolo `go.mod` e deja la rădăcină). După asta, oricine poate
+instala:
 
 ```bash
-go get github.com/Ciprian-LocalPulse/kit-fiscal-digital-romania-2026/sdks/go@v1.0.0
+go get github.com/Ciprian-LocalPulse/kitfiscal-client-go@v1.0.0
 ```

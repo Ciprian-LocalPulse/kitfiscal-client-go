@@ -12,7 +12,7 @@ import (
 	"os"
 	"time"
 
-	"github.com/Ciprian-LocalPulse/kit-fiscal-digital-romania-2026/sdks/go/kitfiscal"
+	"github.com/Ciprian-LocalPulse/kitfiscal-client-go/kitfiscal"
 )
 
 func main() {
